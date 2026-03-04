@@ -1,0 +1,28 @@
+build:
+  gpu: true
+  cuda: "12.1"
+  python_version: "3.10"
+  system_packages:
+    - git
+    - ffmpeg
+    - libgl1-mesa-glx
+    - libglib2.0-0
+    - wget
+  python_packages:
+    - "torch==2.3.0"
+    - "torchvision==0.18.0"
+    - "transformers==4.51.3"
+    - "safetensors==0.7.0"
+    - "numpy>=2.0.0,<2.3.0"
+    - "pandas==2.3.3"
+    - "Pillow>=10.1.0"
+    - "decord==0.6.0"
+    - "opencv-python-headless==4.12.0.88"
+    - "qwen-vl-utils==0.0.11"
+    - "huggingface-hub==0.36.0"
+    - "psutil==7.2.1"
+  run:
+    - git clone https://github.com/OpenVGLab/OmniLottie.git /src/OmniLottie
+    - mkdir -p /src/weights/OmniLottie && wget -q -O /src/weights/OmniLottie/pytorch_model.bin https://huggingface.co/OmniLottie/OmniLottie/resolve/main/pytorch_model.bin && wget -q -O /src/weights/OmniLottie/config.json https://huggingface.co/OmniLottie/OmniLottie/resolve/main/config.json
+    - "HF_HUB_ENABLE_HF_TRANSFER=0 huggingface-cli download Qwen/Qwen2.5-VL-3B-Instruct --local-dir /src/weights/qwen_processor"
+predict: "predict.py:Predictor"
